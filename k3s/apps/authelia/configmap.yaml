@@ -48,6 +48,8 @@ data:
         claims_policies:
           kubernetes:
             id_token: ['email', 'groups']
+          openbao:
+            id_token: ['email', 'groups']
         clients:
           - client_id: 'grafana'
             client_name: 'Grafana'
@@ -72,6 +74,23 @@ data:
             claims_policy: 'kubernetes'
             redirect_uris:
               - 'https://headlamp.homelab.local/oidc-callback'
+            scopes:
+              - 'openid'
+              - 'profile'
+              - 'email'
+              - 'groups'
+            userinfo_signed_response_alg: 'none'
+          - client_id: 'openbao'
+            client_name: 'OpenBao'
+            client_secret: '$pbkdf2-sha512$310000$JfKdBrsJncIFMmfieg7Z0w$.gBXArRnUQbeGUn8bjwDBSwrpM/BAT1Qg9OHfwTkMK2YaDd5fwc121GBMTvAu93w1F3qcFFEyaI.a6TPbNgqTQ'
+            public: false
+            authorization_policy: 'one_factor'
+            consent_mode: 'implicit'
+            claims_policy: 'openbao'
+            redirect_uris:
+              - 'https://openbao.homelab.local/ui/vault/auth/oidc/oidc/callback'
+              - 'https://openbao.taild91fed.ts.net/ui/vault/auth/oidc/oidc/callback'
+              - 'http://localhost:8250/oidc/callback'
             scopes:
               - 'openid'
               - 'profile'
