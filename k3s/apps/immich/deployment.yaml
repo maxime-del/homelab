@@ -16,6 +16,7 @@ spec:
       labels:
         app: immich-server
     spec:
+      enableServiceLinks: false
       securityContext:
         runAsUser: 1031
         runAsGroup: 100
