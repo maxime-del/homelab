@@ -1,0 +1,16 @@
+# Capacity is informational only; NFS does not enforce it.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: immich-library-pv
+spec:
+  capacity:
+    storage: 2Ti
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: immich-library
+  nfs:
+    server: nas.immich.svc.cluster.local
+    path: /volume1/immich

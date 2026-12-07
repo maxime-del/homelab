@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: immich
+
+resources:
+  - namespace.yaml
+  - nas-egress-service.yaml
+  - pv.yaml
+  - pvc.yaml
+  - db-externalsecret.yaml
+  - postgres-statefulset.yaml
+  - redis-deployment.yaml
+  - deployment.yaml
+  - ingress.yaml
+  - ingress-tailscale.yaml
