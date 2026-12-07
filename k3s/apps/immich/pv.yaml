@@ -13,6 +13,8 @@ spec:
   storageClassName: immich-library
   mountOptions:
     - nfsvers=3
+    - proto=tcp
+    - mountproto=tcp
   nfs:
     server: nas.immich.svc.cluster.local
     path: /volume1/immich
