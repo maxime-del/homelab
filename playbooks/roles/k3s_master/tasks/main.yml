@@ -4,6 +4,27 @@
     state: present
     update_cache: true
 
+- name: "S'assurer que rpc-statd tourne (locking NFSv3, sinon mount.nfs échoue en EAGAIN)"
+  ansible.builtin.systemd:
+    name: rpc-statd
+    state: started
+
+- name: "Installer le client Tailscale (pour joindre directement les pairs du tailnet, ex: NAS)"
+  ansible.builtin.shell: curl -fsSL https://tailscale.com/install.sh | sh
+  args:
+    creates: /usr/sbin/tailscaled
+
+- name: "Vérifier l'état Tailscale"
+  ansible.builtin.command: tailscale status --json
+  register: ts_status
+  changed_when: false
+  failed_when: false
+
+- name: "Rejoindre le tailnet"
+  ansible.builtin.command: >
+    tailscale up --authkey={{ tailscale_authkey }} --hostname={{ inventory_hostname }}
+  when: ts_status.rc != 0 or 'NeedsLogin' in ts_status.stdout
+
 - name: Déployer le certificat CA d'Authelia (pour que l'API server valide le JWKS OIDC)
   ansible.builtin.copy:
     src: authelia-ca.crt

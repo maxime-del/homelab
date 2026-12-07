@@ -16,5 +16,5 @@ spec:
     - proto=tcp
     - mountproto=tcp
   nfs:
-    server: nas.immich.svc.cluster.local
+    server: "100.97.230.94"
     path: /volume1/immich
