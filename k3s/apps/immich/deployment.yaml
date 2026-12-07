@@ -16,6 +16,10 @@ spec:
       labels:
         app: immich-server
     spec:
+      securityContext:
+        runAsUser: 1031
+        runAsGroup: 100
+        fsGroup: 100
       containers:
         - name: immich-server
           image: ghcr.io/immich-app/immich-server:release
