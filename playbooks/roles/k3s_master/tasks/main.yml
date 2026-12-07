@@ -22,7 +22,7 @@
 
 - name: "Rejoindre le tailnet"
   ansible.builtin.command: >
-    tailscale up --authkey={{ tailscale_authkey }} --hostname={{ inventory_hostname }}
+    tailscale up --authkey={{ tailscale_authkey }} --hostname={{ inventory_hostname | replace('_', '-') }}
   when: ts_status.rc != 0 or 'NeedsLogin' in ts_status.stdout
 
 - name: Déployer le certificat CA d'Authelia (pour que l'API server valide le JWKS OIDC)
