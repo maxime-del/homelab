@@ -1,3 +1,9 @@
+- name: "Installer le client NFS (requis pour les PV NFS, ex: Immich)"
+  ansible.builtin.apt:
+    name: nfs-common
+    state: present
+    update_cache: true
+
 - name: Déployer le certificat CA d'Authelia (pour que l'API server valide le JWKS OIDC)
   ansible.builtin.copy:
     src: authelia-ca.crt
